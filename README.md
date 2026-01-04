@@ -1,4 +1,4 @@
-Example Voting App
+Example Voting App v1
 =========
 
 Getting started
@@ -58,3 +58,7 @@ Note
 ----
 
 The voting application only accepts one vote per client. It does not register votes if a vote has already been submitted from a client.
+
+[![Build Status](https://eighty-cobras-slide.loca.lt/buildStatus/icon?job=instavote%2Fworker+build)](https://eighty-cobras-slide.loca.lt/job/instavote/job/worker%20build/)
+
+[![Build Status](https://eighty-cobras-slide.loca.lt/buildStatus/icon?job=instavote%2Fworker+test&subject=Unittest)](https://eighty-cobras-slide.loca.lt/job/instavote/job/worker%20test/)
