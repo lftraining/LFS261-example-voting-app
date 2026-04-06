@@ -16,7 +16,7 @@ pipeline {
             steps{
                 echo 'Compiling result app'
                 dir('result'){
-                    sh 'npm install'
+                    sh 'npm ci'
                 }
             }
         }
@@ -31,7 +31,6 @@ pipeline {
             steps{
                 echo 'Running Unit Tests on result app'
                 dir('result'){
-                    sh 'npm install'
                     sh 'npm test'
                 }
              }
@@ -49,10 +48,8 @@ pipeline {
             }
             steps{
                 echo 'Packaging result app'
-                dir('result'){
-                    sh 'npm run build'
-                    archiveArtifacts artifacts: '**/dist/**', fingerprint: true
-                }
+                sh "tar -czf result-${env.BUILD_ID}.tar.gz result/server.js result/package.json result/package-lock.json result/views"
+                archiveArtifacts artifacts: 'result-*.tar.gz', fingerprint: true
             }
         }
     }
