@@ -1,0 +1,56 @@
+pipeline {
+    
+    agent any
+    
+    tools { nodejs 'NodeJS 25.8.2' }
+
+    stages{
+
+        stage("build"){
+            when { changeset "**/result/**" }
+            steps{
+                echo 'Compiling result app'
+                dir('result'){
+                    sh 'npm install'
+                }
+            }
+        }
+
+        stage("test"){
+            when { changeset "**/result/**" }
+            steps{
+                echo 'Running Unit Tests on result app'
+                dir('result'){
+                    sh 'npm install'
+                    sh 'npm test'
+                }
+             }
+         }
+
+        stage("package"){ 
+            when {
+                branch 'master' 
+                changeset "**/result/**" 
+            }
+            steps{
+                echo 'Packaging result app'
+                dir('result'){
+                    sh 'npm run build'
+                    archiveArtifacts artifacts: '**/dist/**', fingerprint: true
+                }
+            }
+        }
+    }
+
+    post{
+        always{
+            echo 'Building multibranch pipeline for result app completed'
+        }
+        success{
+            slackSend channel: '#ci-cd', color: 'good', message: "Build successful for branch ${env.BRANCH_NAME} in result app"
+        }
+        failure{
+            slackSend channel: '#ci-cd', color: 'danger', message: "Build failed for branch ${env.BRANCH_NAME} in result app"
+        }
+    }
+}
