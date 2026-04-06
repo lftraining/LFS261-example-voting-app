@@ -7,7 +7,12 @@ pipeline {
     stages{
 
         stage("build"){
-            when { changeset "**/result/**" }
+            when {
+                anyOf {
+                    changeset "**/result/**"
+                    expression { currentBuild.number == 1 }
+                }
+            }
             steps{
                 echo 'Compiling result app'
                 dir('result'){
@@ -17,7 +22,12 @@ pipeline {
         }
 
         stage("test"){
-            when { changeset "**/result/**" }
+            when {
+                anyOf {
+                    changeset "**/result/**"
+                    expression { currentBuild.number == 1 }
+                }
+            }
             steps{
                 echo 'Running Unit Tests on result app'
                 dir('result'){
@@ -29,8 +39,13 @@ pipeline {
 
         stage("package"){ 
             when {
-                branch 'master' 
-                changeset "**/result/**" 
+                allOf {
+                    branch 'master'
+                    anyOf {
+                        changeset "**/result/**"
+                        expression { currentBuild.number == 1 }
+                    }
+                }
             }
             steps{
                 echo 'Packaging result app'
