@@ -32,12 +32,12 @@ pipeline {
                 }
             }
         } 
-
-        post{
-            always{
-                echo 'Building multibranch pipeline for worker app completed'
-            }
-        }
-
     }
+
+    post{
+        always{
+            echo 'Building multibranch pipeline for worker app completed'
+        }
+    }
+
 }
