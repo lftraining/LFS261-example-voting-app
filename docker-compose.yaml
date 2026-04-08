@@ -37,7 +37,7 @@ services:
   result:
     image: fatihgumush/result:latest
     ports:
-      - 5001:5001
+      - 5001:80
     depends_on:
       - db
     networks:
