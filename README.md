@@ -1,3 +1,7 @@
+ADDING A NEW SET OF INFORMATION to TEST Master Branch Protection
+Adding another line.
+:wq!
+:wq!
 Example Voting App
 =========
 
