@@ -1,3 +1,4 @@
+ADDING A NEW SET OF INFORMATION to TEST Master Branch Protection
 Example Voting App
 =========
 
