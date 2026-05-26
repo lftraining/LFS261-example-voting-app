@@ -24,12 +24,25 @@ pipeline {
     }
     stage("package"){
       steps{
-        echo 'Packaging worker app'
+        echo 'Packaging worker app into jar file'
       	dir('worker'){
 	  sh 'mvn package -DskipTests'
           archiveArtifacts artifacts: '**/target/*.jar', fingerprint: true
 	}
       }
+    }
+    stage("docker-package"){
+      agent any
+      steps{
+        echo 'Packaging worker app with docker'
+        script{
+          docker.withRegistry('https://index.docker.io/v1', 'dockerlogin') {
+            def workerImage = docker.build("elwonen/worker:v$ {env.BUILD_ID}", "./worker")
+	    workerImage.push()
+	    workerImage.push("latest")
+            }
+         }
+       }
     }
   }
   post{
