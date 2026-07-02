@@ -6,6 +6,10 @@ pipeline {
          when{
             changeset "**/result/**"
          }
+         
+         agent{
+            any   
+        }
          steps{
             echo 'Compiling worker app'
             script{
@@ -21,7 +25,14 @@ pipeline {
       stage("test") {
          when{
             changeset "**/result/**"
-         }      
+         }
+      
+         agent{
+            docker{
+              image 'lb08chaos/result:latest'
+          }
+        }
+      
          steps{
             echo 'Running Unit Tests on worker app'
             dir('result') {
