@@ -8,16 +8,12 @@ pipeline {
          }
          
          agent{
-            any   
+           image 'node:22.4.0-alpine'    
         }
          steps{
-            echo 'Compiling worker app'
-            script{
-               docker.withRegistry('https://index.docker.io/v1/','dockerlogin') {
-                  def resultImage = docker.build("lb08chaos/result:v${env.BUILD_ID}", "./result")
-                  resultImage.push()
-                  resultImage.push("latest") 
-               }   
+           echo 'Compiling result app..'
+           dir(path: 'result') {
+           sh 'npm install' 
             }
          }
       }
@@ -29,7 +25,7 @@ pipeline {
       
          agent{
             docker{
-              image 'lb08chaos/result:latest'
+              image 'node:22.4.0-alpine'
           }
         }
       
