@@ -68,7 +68,7 @@ pipeline {
       stage("docker-package") {
           agent any
          when{
-            changeste "**/worker/**"
+            changeset "**/worker/**"
             branch 'master'
          }
               
