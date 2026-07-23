@@ -1,4 +1,4 @@
-Example Voting App
+Example Voting Apps. SIMPLE APP
 =========
 
 Getting started
