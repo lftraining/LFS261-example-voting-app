@@ -1,4 +1,4 @@
-Example Voting App
+Example Voting App - LAB5 exercise
 =========
 
 Getting started
