@@ -61,4 +61,7 @@ The voting application only accepts one vote per client. It does not register vo
 
 **Comment:**
 this is README.md file from Mizou to test the Jenkins Github integration.
-[![Build Status](http://192.168.95.130:8080/job/instavote/job/worker-build/badge/icon)](http://192.168.95.130:8080/job/instavote/job/worker-build/)
+
+Worker-Build: [![Build Status](http://192.168.95.130:8080/job/instavote/job/worker-build/badge/icon)](http://192.168.95.130:8080/job/instavote/job/worker-build/)
+
+Worker-Test : [![Build Status](http://192.168.95.130:8080/job/instavote/job/worker-test/badge/icon)](http://192.168.95.130:8080/job/instavote/job/worker-test/)
