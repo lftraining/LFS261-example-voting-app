@@ -64,4 +64,4 @@ this is README.md file from Mizou to test the Jenkins Github integration.
 
 Worker-Build: [![Build Status](http://192.168.95.130:8080/job/instavote/job/worker-build/badge/icon)](http://192.168.95.130:8080/job/instavote/job/worker-build/)
 
-Worker-Test : [![Build Status](http://192.168.95.130:8080/job/instavote/job/worker-test/badge/icon)](http://192.168.95.130:8080/job/instavote/job/worker-test/)
+Worker-Test : [![Build Status](http://192.168.95.130:8080/job/instavote/job/worker-test/badge/icon&subject=UnitTest)](http://192.168.95.130:8080/job/instavote/job/worker-test/)
